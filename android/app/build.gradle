@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.generalsx.flux.community'
+        applicationId 'com.generalsx.flux.expperf' // GeneralsX @build Flux Build 28/11/2026 v1.4.5-exp-perf: installs beside the community app
         // API 28 (Android 9): floor that still covers the Redmi Note 8 Pro
         // line while giving bionic glob(3) and stable Vulkan loader behavior.
         // The real graphics gate is the GPU driver, not the OS version — see
@@ -77,10 +77,10 @@ android {
         // line: 12100 is deliberately above every 1.2.0 build so it installs over
         // the existing APK; it is not the 1.1.x scheme's 10104, because the Personal and
         // Community builds share this file and must never collide in versionCode.
-        versionCode (project.hasProperty('androidVersionCode') ? (project.androidVersionCode as Integer) : 12214)
+        versionCode (project.hasProperty('androidVersionCode') ? (project.androidVersionCode as Integer) : 12216)
         // On a new release line (1.3.9 -> 1.4.0) also update WhatsNew.RELEASE_LINE and its whats_new_*
         // texts in the 13 locales, or the "What's new" sheet never appears for it.
-        versionName (project.hasProperty('androidVersionName') ? project.androidVersionName : '1.4.5-community')
+        versionName (project.hasProperty('androidVersionName') ? project.androidVersionName : '1.4.5-exp-perf')
         ndk {
             abiFilters 'arm64-v8a'
         }

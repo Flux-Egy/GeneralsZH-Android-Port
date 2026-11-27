@@ -229,7 +229,12 @@ static void memset32(void* ptr, Int value, Int bytesToFill);
 static void doStackDumpOutput(const char* m);
 static void doStackDump(void **stacktrace, int size);
 #endif
-static void preMainInitMemoryManager();
+static NOINLINE void preMainInitMemoryManagerImpl();
+static inline void preMainInitMemoryManager()
+{
+	if (TheDynamicMemoryAllocator == nullptr)
+		preMainInitMemoryManagerImpl();
+}
 
 // ----------------------------------------------------------------------------
 // PRIVATE FUNCTIONS
@@ -2375,7 +2380,7 @@ void *DynamicMemoryAllocator::allocateBytesImplementation(Int numBytes DECLARE_L
 /**
 	free a chunk-o-bytes allocated by this dma. it's ok to pass null.
 */
-void DynamicMemoryAllocator::freeBytes(void* pBlockPtr)
+void DynamicMemoryAllocator::freeBytes(void* pBlockPtr) noexcept // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266
 {
 	if (!pBlockPtr)
 		return;
@@ -3368,8 +3373,7 @@ void* STLSpecialAlloc::allocate(size_t __n)
 //-----------------------------------------------------------------------------
 void STLSpecialAlloc::deallocate(void* __p, size_t)
 {
-	++theLinkTester;
-	preMainInitMemoryManager();
+	++theLinkTester; // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266: a block to free means the allocator exists
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator new"));
 	TheDynamicMemoryAllocator->freeBytes(__p);
 }
@@ -3405,7 +3409,17 @@ void *operator new[](size_t size)
 void operator delete(void *p)
 {
 	++theLinkTester;
-	preMainInitMemoryManager();
+	if (p == nullptr) // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266: nothing to free, no allocator needed
+		return;
+	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator delete"));
+	TheDynamicMemoryAllocator->freeBytes(p);
+}
+
+void operator delete(void *p, size_t)
+{
+	++theLinkTester; // GeneralsX @build 28/11/2026 Flux has no LINK_TESTER_INCREMENT macro (upstream refactor not ported)
+	if (p == nullptr)
+		return;
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator delete"));
 	TheDynamicMemoryAllocator->freeBytes(p);
 }
@@ -3417,7 +3431,17 @@ void operator delete(void *p)
 void operator delete[](void *p)
 {
 	++theLinkTester;
-	preMainInitMemoryManager();
+	if (p == nullptr) // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266: nothing to free, no allocator needed
+		return;
+	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator delete"));
+	TheDynamicMemoryAllocator->freeBytes(p);
+}
+
+void operator delete[](void *p, size_t)
+{
+	++theLinkTester; // GeneralsX @build 28/11/2026 Flux has no LINK_TESTER_INCREMENT macro (upstream refactor not ported)
+	if (p == nullptr)
+		return;
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator delete"));
 	TheDynamicMemoryAllocator->freeBytes(p);
 }
@@ -3445,7 +3469,8 @@ void* operator new(size_t size, const char * fname, int)
 void operator delete(void * p, const char *, int)
 {
 	++theLinkTester;
-	preMainInitMemoryManager();
+	if (p == nullptr) // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266: nothing to free, no allocator needed
+		return;
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator delete"));
 	TheDynamicMemoryAllocator->freeBytes(p);
 }
@@ -3473,7 +3498,8 @@ void* operator new[](size_t size, const char * fname, int)
 void operator delete[](void * p, const char *, int)
 {
 	++theLinkTester;
-	preMainInitMemoryManager();
+	if (p == nullptr) // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266: nothing to free, no allocator needed
+		return;
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager before calling global operator delete"));
 	TheDynamicMemoryAllocator->freeBytes(p);
 }
@@ -3542,7 +3568,8 @@ void *calloc(size_t a, size_t b)
 void  free(void * p)
 {
 	++theLinkTester;
-	preMainInitMemoryManager();
+	if (p == nullptr) // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf GO port of TheSuperHackers #3266
+		return;
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("must init memory manager"));
 	TheDynamicMemoryAllocator->freeBytes(p);
 }
@@ -3646,11 +3673,13 @@ Bool isMemoryManagerOfficiallyInited()
 	This is only called if memory is allocated prior to the normal call to initMemoryManager
 	(generally via a static C++ ctor).
 */
-static void preMainInitMemoryManager()
+#if defined(_MSC_VER) && _MSC_VER < 1300
+#pragma auto_inline(off)
+#endif
+static NOINLINE void preMainInitMemoryManagerImpl()
 {
 	if (TheMemoryPoolFactory == nullptr)
 	{
-
 		Int numSubPools;
 		const PoolInitRec *pParms;
 		userMemoryManagerGetDmaParms(&numSubPools, &pParms);
@@ -3665,6 +3694,9 @@ static void preMainInitMemoryManager()
 		DEBUG_LOG(("*** Initialized the Memory Manager prior to main!"));
 	}
 }
+#if defined(_MSC_VER) && _MSC_VER < 1300
+#pragma auto_inline(on)
+#endif
 
 //-----------------------------------------------------------------------------
 /**

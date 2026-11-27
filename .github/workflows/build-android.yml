@@ -172,6 +172,7 @@ jobs:
           case "${PKG}" in
             com.generalsx.flux.community) VARIANT=Community ;;
             com.generalsx.flux.personal)  VARIANT=Personal ;;
+            com.generalsx.flux.expperf)   VARIANT=ExpPerf ;;  # GeneralsX 28/11/2026 experimental perf branch, installed beside community
             *) echo "::error::unexpected applicationId ${PKG}"; exit 1 ;;
           esac
           NAME="GeneralsXZH-android-v${VNAME%%-*}-${CODE}-${VARIANT}.apk"
