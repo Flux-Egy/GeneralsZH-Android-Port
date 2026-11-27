@@ -178,9 +178,8 @@ void updateLocalPlayerScores(AsciiString name, const WOL::Ladder *ladder, const 
 
 static void enableControls( Bool state )
 {
-	// GeneralsX @feature Flux Build 07/11/2026 v1.4.0-community: QuickMatch stays off (see init).
 	if (buttonQuickMatch)
-		buttonQuickMatch->winEnable(FALSE);
+		buttonQuickMatch->winEnable(state);
 	if (buttonLobby)
 		buttonLobby->winEnable(state);
 }
@@ -652,14 +651,6 @@ void WOLWelcomeMenuInit( WindowLayout *layout, void *userData )
 
 	buttonQuickMatchID = TheNameKeyGenerator->nameToKey( "WOLWelcomeMenu.wnd:ButtonQuickMatch" );
 	buttonQuickMatch = TheWindowManager->winGetWindowFromId( parentWOLWelcome, buttonQuickMatchID );
-	// GeneralsX @feature Flux Build 07/11/2026 v1.4.0-community: QuickMatch hidden and disabled (owner's
-	// release rule). Its matchmaking pool is the PC client's, which this Android-only release does not
-	// join; custom lobbies remain.
-	if (buttonQuickMatch)
-	{
-		buttonQuickMatch->winHide(TRUE);
-		buttonQuickMatch->winEnable(FALSE);
-	}
 
 	buttonLobbyID = TheNameKeyGenerator->nameToKey( "WOLWelcomeMenu.wnd:ButtonCustomMatch" );
 	buttonLobby = TheWindowManager->winGetWindowFromId( parentWOLWelcome, buttonLobbyID );
@@ -808,10 +799,6 @@ void WOLWelcomeMenuShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 {
-	// GeneralsX @feature Flux Build 07/11/2026 v1.4.0-community: QuickMatch stays hidden -- the menu's
-	// transition shows the windows of its group at the end of the fade, the button among them.
-	if (buttonQuickMatch != nullptr && !buttonQuickMatch->winIsHidden())
-		buttonQuickMatch->winHide(TRUE);
 	// We'll only be successful if we've requested to
 	if(isShuttingDown && TheShell->isAnimFinished() && TheTransitionHandler->isFinished())
 		shutdownComplete(layout);
@@ -1076,8 +1063,17 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 				}
 				else if (controlID == buttonQuickMatchID)
 				{
-					// v1.4.0-community: never reached (the button is hidden); refused all the same.
-					fprintf(stderr, "[GX-QM] QuickMatch is disabled in this release\n");
+					GameSpyMiscPreferences mPref;
+					if ((TheDisplay->getWidth() != 800 || TheDisplay->getHeight() != 600) && mPref.getQuickMatchResLocked())
+					{
+						GSMessageBoxOk(TheGameText->fetch("GUI:GSErrorTitle"), TheGameText->fetch("GUI:QuickMatch800x600"));
+					}
+					else
+					{
+						buttonPushed = TRUE;
+						nextScreen = "Menus/WOLQuickMatchMenu.wnd";
+						TheShell->pop();
+					}
 				}
 				else if (controlID == buttonMyInfoID )
 				{

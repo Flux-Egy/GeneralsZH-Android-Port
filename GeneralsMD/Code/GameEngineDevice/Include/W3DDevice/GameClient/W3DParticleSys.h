@@ -32,6 +32,7 @@
 #include "WW3D2/streak.h"
 #include "WW3D2/rinfo.h"
 #include "WWLib/bittype.h"
+#include "ref_ptr.h" // GeneralsX @build Flux Build 27/11/2026 v1.4.5 RefCountPtr for the particle batch (GO #3155 got it transitively)
 
 //=============================================================================
 /** W3D implementation of the game display which is responsible for creating

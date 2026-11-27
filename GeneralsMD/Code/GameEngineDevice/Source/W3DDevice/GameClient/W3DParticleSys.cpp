@@ -210,7 +210,9 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 		// Particles with the same properties will now be batched onto a single texture surface before being drawn.
 		// If a different particle type appears before the batch is filled, the previous batch will be drawn first.
 		RefCountPtr<TextureClass> texture;
-		texture.Assign_No_Add_Ref(W3DDisplay::m_assetManager->Get_Texture(sys->getParticleTypeName().str()));
+		// GeneralsX @build Flux Build 27/11/2026 v1.4.5 Flux's ref_ptr.h predates TheSuperHackers #3058 (Assign_No_Add_Ref): same meaning,
+		// Get_Texture returns a counted reference that the pointer takes over without adding one.
+		texture = RefCountPtr<TextureClass>::Create_NoAddRef(W3DDisplay::m_assetManager->Get_Texture(sys->getParticleTypeName().str()));
 
 		const Bool canBatch = sys->isUsingParticles();
 		const Bool batchDone = finishedBatch(*sys, texture);
@@ -220,7 +222,7 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 		}
 
 		// setup a new particle batch texture if prior batch was flushed.
-		if (canBatch && m_batchTexture == nullptr)
+		if (canBatch && m_batchTexture.Peek() == nullptr) // GeneralsX @build Flux Build 27/11/2026 no RefCountPtr == nullptr in Flux's ref_ptr.h
 		{
 			initializeBatch(*sys, texture);
 		}
