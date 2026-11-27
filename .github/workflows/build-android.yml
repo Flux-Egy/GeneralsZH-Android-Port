@@ -187,7 +187,7 @@ jobs:
         with:
           name: ${{ steps.apk.outputs.name }}
           path: out/
-          retention-days: 14
+          retention-days: 3
           compression-level: 0
 
       - name: Upload symbol tables
@@ -196,7 +196,7 @@ jobs:
         with:
           name: symbols-${{ github.ref_name }}-${{ github.run_number }}
           path: build/symbols/
-          retention-days: 30
+          retention-days: 3
           if-no-files-found: ignore
 
       - name: Collect logs
@@ -216,7 +216,7 @@ jobs:
         with:
           name: build-logs-${{ github.ref_name }}-${{ github.run_number }}
           path: logs/
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: ignore
 
       - name: Save Android SDK
