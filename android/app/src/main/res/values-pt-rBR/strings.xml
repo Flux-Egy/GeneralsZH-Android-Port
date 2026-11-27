@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Mostrar botão de chat</string>
     <string name="setup_switch_show_chat_desc">Abre o chat do jogo.</string>
     <string name="setup_fixed_buttons_show_note">Um botão desligado não aparece no jogo, a partir do próximo início. A engrenagem segue o painel de botões de toque.</string>
+    <string name="setup_switch_hud_always_show">Sempre mostrar os botões</string>
+    <string name="setup_switch_hud_always_show_desc">Mantém os botões de toque na tela mesmo com mouse ou teclado conectado. Sem isso, eles somem após o primeiro clique ou tecla desse mouse ou teclado.</string>
     <string name="content_maps_select">Selecionar</string>
     <string name="content_maps_select_hint">Dica: toque e segure num mapa para selecionar vários.</string>
     <string name="content_maps_selected">%1$d selecionado(s)</string>

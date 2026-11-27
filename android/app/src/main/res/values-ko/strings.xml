@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">채팅 버튼 표시</string>
     <string name="setup_switch_show_chat_desc">게임 내 채팅을 엽니다.</string>
     <string name="setup_fixed_buttons_show_note">끈 버튼은 다음 게임 시작부터 게임에 전혀 표시되지 않습니다. 톱니바퀴는 터치 버튼 패널을 따릅니다.</string>
+    <string name="setup_switch_hud_always_show">버튼 항상 표시</string>
+    <string name="setup_switch_hud_always_show_desc">마우스나 키보드가 연결되어 있어도 터치 버튼을 화면에 유지합니다. 끄면 그 마우스나 키보드로 처음 클릭하거나 키를 누른 뒤 버튼이 숨겨집니다.</string>
     <string name="content_maps_select">선택</string>
     <string name="content_maps_select_hint">팁: 맵을 길게 눌러 여러 개를 선택하세요.</string>
     <string name="content_maps_selected">%1$d개 선택됨</string>

@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">显示聊天按钮</string>
     <string name="setup_switch_show_chat_desc">打开游戏内聊天。</string>
     <string name="setup_fixed_buttons_show_note">关闭的按钮从下次启动游戏起完全不会出现在游戏中。齿轮跟随触控按钮面板。</string>
+    <string name="setup_switch_hud_always_show">始终显示按钮</string>
+    <string name="setup_switch_hud_always_show_desc">即使连接了鼠标或键盘，也保留屏幕上的触控按钮。关闭时，该鼠标或键盘第一次点击或按键后按钮会隐藏。</string>
     <string name="content_maps_select">选择</string>
     <string name="content_maps_select_hint">提示：长按地图可多选。</string>
     <string name="content_maps_selected">已选 %1$d 项</string>

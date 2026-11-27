@@ -139,6 +139,10 @@
 // Changing these changes this build's checksums: an older build and this one
 // will now disagree with each other exactly as this port and the PC did.
 
+#ifndef PRESERVE_RETAIL_PARTICLES
+#define PRESERVE_RETAIL_PARTICLES (1) // Preserve original look of particles present in retail Generals 1.08 and Zero Hour 1.04
+#endif
+
 #ifndef RETAIL_COMPATIBLE_CRC
 #define RETAIL_COMPATIBLE_CRC (0) // GeneralsOnline builds with this off; see the note below
 #endif

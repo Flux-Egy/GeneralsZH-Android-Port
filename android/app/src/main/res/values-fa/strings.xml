@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">نمایش دکمهٔ چت</string>
     <string name="setup_switch_show_chat_desc">چت داخل بازی را باز می‌کند.</string>
     <string name="setup_fixed_buttons_show_note">دکمهٔ خاموش از اجرای بعدی بازی اصلاً در بازی دیده نمی‌شود. چرخ‌دنده تابع پنل دکمه‌های لمسی است.</string>
+    <string name="setup_switch_hud_always_show">همیشه دکمه‌ها را نشان بده</string>
+    <string name="setup_switch_hud_always_show_desc">دکمه‌های لمسی حتی با ماوس یا کیبورد وصل روی صفحه می‌مانند. بدون این، بعد از اولین کلیک یا فشردن کلید آن ماوس یا کیبورد کنار می‌روند.</string>
     <string name="content_maps_select">انتخاب</string>
     <string name="content_maps_select_hint">نکته: برای انتخاب چند نقشه، روی یکی لمس طولانی کنید.</string>
     <string name="content_maps_selected">%1$d انتخاب‌شده</string>

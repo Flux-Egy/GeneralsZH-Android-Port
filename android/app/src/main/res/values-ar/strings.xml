@@ -1224,6 +1224,8 @@
     <string name="setup_switch_show_chat">إظهار زرار الشات</string>
     <string name="setup_switch_show_chat_desc">بيفتح الشات جوه اللعبة.</string>
     <string name="setup_fixed_buttons_show_note">الزرار اللي بتقفله مش هيظهر في اللعبة خالص، من أول ما تفتح اللعبة تاني. الترس بيمشي مع لوحة زراير اللمس.</string>
+    <string name="setup_switch_hud_always_show">اظهر الزراير دايماً</string>
+    <string name="setup_switch_hud_always_show_desc">خلي زراير اللمس على الشاشة حتى لو فيه ماوس أو كيبورد متوصل. من غيرها، بتستخبى بعد أول كليك أو زرار من الماوس أو الكيبورد ده.</string>
     <string name="content_maps_select">تحديد</string>
     <string name="content_maps_select_hint">نصيحة: دوس مطوّل على خريطة عشان تحدد كذا واحدة.</string>
     <string name="content_maps_selected">%1$d متحددين</string>

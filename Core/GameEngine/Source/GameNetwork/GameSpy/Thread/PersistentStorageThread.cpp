@@ -35,6 +35,7 @@
 #include "Common/PlayerTemplate.h"
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 #include "GameNetwork/GameSpy/PeerDefs.h"
+#include "GameNetwork/GameSpy/GXMiscPrefCache.h" // GeneralsX @performance Flux Build 24/11/2026 v1.4.5 the lobby reads this file through GXMiscPrefCache
 
 #include "mutex.h"
 #include "thread.h"
@@ -763,6 +764,7 @@ static void setPersistentDataCallback(int localid, int profileid, persisttype_t 
 		pref.load(userPrefFilename);
 		pref.clear();
 		pref.write();
+		GXMiscPrefCache::invalidate(profileid); // GeneralsX @performance Flux Build 24/11/2026 v1.4.5 the lobby reads this file through GXMiscPrefCache
 	}
 	t->decrOpCount();
 }
@@ -973,6 +975,7 @@ void PSThreadClass::Thread_Function()
 								addedInDesyncs4 + req.addDesync, addedInDiscons4 + req.addDiscon));
 						}
 						pref.write();
+						GXMiscPrefCache::invalidate(MESSAGE_QUEUE->getLocalPlayerID()); // GeneralsX @performance Flux Build 24/11/2026 v1.4.5 the lobby reads this file through GXMiscPrefCache
 						if (req.password.empty())
 							return;
 					}

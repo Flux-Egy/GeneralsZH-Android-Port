@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Mostrar botón de chat</string>
     <string name="setup_switch_show_chat_desc">Abre el chat de la partida.</string>
     <string name="setup_fixed_buttons_show_note">Un botón desactivado no aparece en la partida, desde el próximo inicio del juego. El engranaje sigue al panel de botones táctiles.</string>
+    <string name="setup_switch_hud_always_show">Mostrar siempre los botones</string>
+    <string name="setup_switch_hud_always_show_desc">Mantiene los botones táctiles en pantalla aunque haya un ratón o teclado conectado. Si no, se ocultan tras el primer clic o pulsación de ese ratón o teclado.</string>
     <string name="content_maps_select">Seleccionar</string>
     <string name="content_maps_select_hint">Consejo: mantén pulsado un mapa para seleccionar varios.</string>
     <string name="content_maps_selected">%1$d seleccionados</string>

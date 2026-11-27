@@ -66,12 +66,14 @@ Before starting work, read:
 
 ## Build Commands
 
-### Android — build locally, do NOT use CI
-**The repository owner has a limited Actions budget and has asked repeatedly for
-local builds only.** A push does NOT trigger CI (the `push:` trigger was removed
-on 01/08/2026 precisely because unattended builds were burning the budget), so
-the only way to start one is `workflow_dispatch` — do not. Build here and copy
-the APK into `apk/`, then push, so the download link is a raw GitHub URL:
+### Android — CI builds through the owner's own remotes (owner, 27/11/2026)
+**Pushing is allowed only to the owner's remotes:** `flux-origin` (Flux-Egy/GeneralsZH-Android-Port, public:
+`v*-community`) and `flux-personal` (Flux-Egy/flux-personal-ci, private: `v*-personal`). **Never push to `origin`**
+(MYSOREZ's repository). `.github/workflows/build-android.yml` builds on a push to `v*-community` / `v*-personal`.
+Each push spends the owner's limited Actions budget: push only a finished, reviewed build (one push per versionCode),
+never work in progress. A build is published as one commit on top of the remote branch, titled
+`Flux Build <versionName> (<versionCode>) -- <summary> (from commit <local sha>)`, which also bumps
+`.github/flux-engine-build` and the README row. Local builds remain possible when the toolchain is installed:
 
 ```bash
 ./scripts/build/android/build-dual-hz.sh   # both engines: libmain.so 30 Hz + libmain60.so 60 Hz

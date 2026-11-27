@@ -181,7 +181,7 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 			if (WWMath::Fabs(pos->z - bcZ) > (beZ + psize))
 				continue;
 
-			m_fieldParticleCount += ( sys->getPriority() == AREA_EFFECT && sys->m_isGroundAligned != FALSE );
+			m_fieldParticleCount += ( sys->getPriority() == AREA_EFFECT && sys->isFieldParticle() ); // GeneralsX @build Flux Build 24/11/2026 v1.4.5 ParticleSys.h alignment enum (GO port of TheSuperHackers #3265)
 
 			//@todo lorenzen sez: use pointer arithmetic for these arrays
 			personalities[count] = p->getPersonality();
@@ -284,16 +284,18 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 				/// @todo Use both QUADS and TRIS for particles
 				m_pointGroup->Set_Point_Mode( PointGroupClass::QUADS );
 				m_pointGroup->Set_Arrays( m_posBuffer, m_RGBABuffer, nullptr, m_sizeBuffer, m_angleBuffer, nullptr, count );
-				m_pointGroup->Set_Billboard(sys->shouldBillboard());
+				m_pointGroup->Set_Billboard(sys->getParticleAlignment() == ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD); // GeneralsX @build Flux Build 27/11/2026 v1.4.5 alignment enum (TheSuperHackers #3309)
 
 				/// @todo Support animated texture particles
 				/// @todo lorenzen sez: unimplemented code wastes cpu cycles
 				m_pointGroup->Set_Point_Frame( 0 );
 
 				//RENDER IT!
-				if( sys->getVolumeParticleDepth() > 1 )
+				// GeneralsX @build Flux Build 24/11/2026 v1.4.5 volume depth from the template (GO port of TheSuperHackers #3188)
+				const UnsignedInt volumeParticleDepth = sys->getVolumeParticleDepth();
+				if( sys->isUsingVolumeParticles() && volumeParticleDepth > DEFAULT_VOLUME_PARTICLE_DEPTH )
 				{
-					m_pointGroup->RenderVolumeParticle( rinfo, sys->getVolumeParticleDepth() );
+					m_pointGroup->RenderVolumeParticle( rinfo, volumeParticleDepth );
 				}
 				else
 					m_pointGroup->Render( rinfo );

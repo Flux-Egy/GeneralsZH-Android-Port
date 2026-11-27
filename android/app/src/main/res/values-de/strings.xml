@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Chat-Taste anzeigen</string>
     <string name="setup_switch_show_chat_desc">Öffnet den Chat im Spiel.</string>
     <string name="setup_fixed_buttons_show_note">Eine ausgeschaltete Taste erscheint ab dem nächsten Spielstart gar nicht im Spiel. Das Zahnrad folgt der Touch-Tastenleiste.</string>
+    <string name="setup_switch_hud_always_show">Tasten immer anzeigen</string>
+    <string name="setup_switch_hud_always_show_desc">Die Touch-Tasten bleiben sichtbar, auch wenn eine Maus oder Tastatur verbunden ist. Sonst werden sie nach dem ersten Klick oder Tastendruck dieser Maus oder Tastatur ausgeblendet.</string>
     <string name="content_maps_select">Auswählen</string>
     <string name="content_maps_select_hint">Tipp: Halte eine Karte gedrückt, um mehrere auszuwählen.</string>
     <string name="content_maps_selected">%1$d ausgewählt</string>

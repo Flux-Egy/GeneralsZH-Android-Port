@@ -201,6 +201,7 @@ public class GeneralsZHActivity extends SDLActivity {
     // is up, the keyboard takes the first Back itself.
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        noteHardwareInput(event.getDevice());
         // GeneralsX @bugfix Flux Build 10/11/2026 Many phones send a mouse right-click as BACK too; the
         // click itself reaches the game through SDL, so a BACK from a mouse is dropped here.
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK
@@ -748,6 +749,63 @@ public class GeneralsZHActivity extends SDLActivity {
             }
         };
 
+    // GeneralsX @bugfix Flux Build 24/11/2026 v1.4.5 Mouse clicks and drags arrive as touch-stream events with a
+    // mouse source, hover/move/wheel as generic motion: either one from a qualifying device is real use.
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (!hardwareInputUsed) {
+            noteHardwareInput(event.getDevice());
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(android.view.MotionEvent event) {
+        if (!hardwareInputUsed) {
+            noteHardwareInput(event.getDevice());
+        }
+        return super.dispatchGenericMotionEvent(event);
+    }
+
+    // GeneralsX @bugfix Flux Build 24/11/2026 v1.4.5 Testers on Android 17 saw none of the on-screen buttons. The
+    // overlay used to step aside the moment ANY non-virtual device looked like a mouse or an alphabetic keyboard,
+    // and newer phones register built-in input devices of that shape. Now: (1) only external devices count
+    // (InputDevice.isExternal, API 29+); (2) the overlay steps aside only after such a device has actually been
+    // used -- a click, a move, a key press -- not because it is listed; (3) the launcher switch "Always show the
+    // buttons" (HudButtons.PREF_ALWAYS_SHOW) keeps it on whatever is connected. Java-side UI only.
+    private boolean hardwareInputUsed;
+
+    private static boolean isHardwarePointerOrKeyboard(InputDevice device) {
+        if (device == null || device.isVirtual()) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !device.isExternal()) {
+            return false;
+        }
+        // MOUSE: Must support SOURCE_MOUSE, but NOT be a touchscreen!
+        // Note: SOURCE_TOUCHSCREEN (0x1002) shares bit 1 with SOURCE_MOUSE (0x2002).
+        // Therefore, checking supportsSource(SOURCE_MOUSE) && !supportsSource(SOURCE_TOUCHSCREEN)
+        // is mandatory to prevent touchscreens from misidentifying as mice.
+        boolean isTouchscreen = device.supportsSource(InputDevice.SOURCE_TOUCHSCREEN);
+        boolean isMouse = (device.supportsSource(InputDevice.SOURCE_MOUSE)
+                || device.supportsSource(InputDevice.SOURCE_MOUSE_RELATIVE))
+                && !isTouchscreen;
+        // KEYBOARD: Must be a full alphabetic keyboard (QWERTY/typing keyboard).
+        // Power keys, volume keys, and hardware navigation buttons report KEYBOARD_TYPE_NON_ALPHABETIC.
+        boolean isKeyboard = device.supportsSource(InputDevice.SOURCE_KEYBOARD)
+                && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+        return isMouse || isKeyboard;
+    }
+
+    private void noteHardwareInput(InputDevice device) {
+        if (hardwareInputUsed || !isHardwarePointerOrKeyboard(device)) {
+            return;
+        }
+        hardwareInputUsed = true;
+        Log.i(TAG, "Hardware input used: id=" + device.getId() + ", name='" + device.getName() + "'");
+        refreshHardwareInputOverlay();
+    }
+
     private void registerHardwareInputMonitor() {
         hardwareInputManager = (InputManager) getSystemService(Context.INPUT_SERVICE);
         if (hardwareInputManager != null) {
@@ -769,28 +827,9 @@ public class GeneralsZHActivity extends SDLActivity {
         }
         for (int deviceId : hardwareInputManager.getInputDeviceIds()) {
             InputDevice device = hardwareInputManager.getInputDevice(deviceId);
-            if (device == null || device.isVirtual()) {
-                continue;
-            }
-            int sources = device.getSources();
-
-            // MOUSE: Must support SOURCE_MOUSE, but NOT be a touchscreen!
-            // Note: SOURCE_TOUCHSCREEN (0x1002) shares bit 1 with SOURCE_MOUSE (0x2002).
-            // Therefore, checking supportsSource(SOURCE_MOUSE) && !supportsSource(SOURCE_TOUCHSCREEN)
-            // is mandatory to prevent touchscreens from misidentifying as mice.
-            boolean isTouchscreen = device.supportsSource(InputDevice.SOURCE_TOUCHSCREEN);
-            boolean isMouse = (device.supportsSource(InputDevice.SOURCE_MOUSE)
-                    || device.supportsSource(InputDevice.SOURCE_MOUSE_RELATIVE))
-                    && !isTouchscreen;
-
-            // KEYBOARD: Must be a full alphabetic keyboard (QWERTY/typing keyboard).
-            // Power keys, volume keys, and hardware navigation buttons report KEYBOARD_TYPE_NON_ALPHABETIC.
-            boolean isKeyboard = device.supportsSource(InputDevice.SOURCE_KEYBOARD)
-                    && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
-
-            if (isMouse || isKeyboard) {
+            if (isHardwarePointerOrKeyboard(device)) {
                 Log.i(TAG, "Hardware pointing/typing device detected: id=" + deviceId
-                        + ", name='" + device.getName() + "' (mouse=" + isMouse + ", kbd=" + isKeyboard + ")");
+                        + ", name='" + device.getName() + "'");
                 return true;
             }
         }
@@ -799,11 +838,17 @@ public class GeneralsZHActivity extends SDLActivity {
     }
 
     private void refreshHardwareInputOverlay() {
-        boolean present = hardwareInputDevicePresent();
+        boolean connected = hardwareInputDevicePresent();
+        if (!connected) {
+            hardwareInputUsed = false; // unplugged: the next device has to be used again before the buttons go
+        }
+        boolean alwaysShow = HudButtons.alwaysShow(this);
+        boolean present = connected && hardwareInputUsed && !alwaysShow;
         HotkeyOverlayView.setHardwareInputActive(present);
         OnaOverlayView.setHardwareInputActive(present);
         InGameHud.setHardwareInputActive(present);
-        Log.i(TAG, "refreshHardwareInputOverlay: hardwarePresent=" + present);
+        Log.i(TAG, "refreshHardwareInputOverlay: hardwarePresent=" + present + " (connected=" + connected
+            + ", used=" + hardwareInputUsed + ", alwaysShow=" + alwaysShow + ")");
     }
 
     @Override

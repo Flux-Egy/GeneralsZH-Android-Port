@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Afficher le bouton Chat</string>
     <string name="setup_switch_show_chat_desc">Ouvre le chat en jeu.</string>
     <string name="setup_fixed_buttons_show_note">Un bouton désactivé n\'apparaît plus du tout en jeu, dès le prochain lancement. L\'engrenage suit le panneau de boutons tactiles.</string>
+    <string name="setup_switch_hud_always_show">Toujours afficher les boutons</string>
+    <string name="setup_switch_hud_always_show_desc">Garde les boutons tactiles à l\'écran même avec une souris ou un clavier connecté. Sinon, ils s\'effacent après le premier clic ou la première touche de cette souris ou de ce clavier.</string>
     <string name="content_maps_select">Sélectionner</string>
     <string name="content_maps_select_hint">Astuce : appui long sur une carte pour en sélectionner plusieurs.</string>
     <string name="content_maps_selected">%1$d sélectionnée(s)</string>

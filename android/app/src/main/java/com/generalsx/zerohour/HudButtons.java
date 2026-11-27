@@ -50,6 +50,14 @@ final class HudButtons {
         if (key != null) prefs(ctx).edit().putBoolean(key, on).apply();
     }
 
+    // GeneralsX @bugfix Flux Build 24/11/2026 v1.4.5 Testers on Android 17 saw no buttons at all. The overlay steps aside
+    // for a mouse or keyboard (GeneralsZHActivity.refreshHardwareInputOverlay); this switch keeps it on regardless.
+    static final String PREF_ALWAYS_SHOW = "gx_hud_always_show";
+
+    static boolean alwaysShow(Context ctx) {
+        return prefs(ctx).getBoolean(PREF_ALWAYS_SHOW, false);
+    }
+
     static final int SIZE_DP = 44;
 
     static SharedPreferences prefs(Context ctx) {

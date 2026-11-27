@@ -35,6 +35,7 @@
 #include "Common/BattleHonors.h"
 #include "Common/CustomMatchPreferences.h"
 #include "Common/GameSpyMiscPreferences.h"
+#include "GameNetwork/GameSpy/GXMiscPrefCache.h" // GeneralsX @performance Flux Build 24/11/2026 v1.4.5 lobby lag: cached per player, not read from storage every refresh (GXMiscPrefCache.h)
 #include "Common/FileSystem.h"
 #include "GameClient/Mouse.h"
 #include "GameClient/GameText.h"
@@ -146,30 +147,14 @@ static Int getTotalDisconnectsFromFile(Int playerID)
 		return 0;
 	}
 
-	UserPreferences pref;
-	AsciiString userPrefFilename;
-	userPrefFilename.format("GeneralsOnline\\MiscPref%d.ini", playerID);
-	DEBUG_LOG(("getTotalDisconnectsFromFile - reading stats from file %s", userPrefFilename.str()));
-	pref.load(userPrefFilename);
+	// GeneralsX @performance Flux Build 24/11/2026 v1.4.5 lobby lag: cached per player, not read from storage every refresh (GXMiscPrefCache.h)
+	const GXMiscPrefCache::Values pref = GXMiscPrefCache::get(playerID);
 
 	// if there is a file override, use that data instead.
-	if (pref.find("0") != pref.end()) {
-		retval = atoi(pref.find("0")->second.str());
-	}
-	if (pref.find("1") != pref.end()) {
-		retval += atoi(pref.find("1")->second.str());
-	}
-	if (pref.find("2") != pref.end()) {
-		retval += atoi(pref.find("2")->second.str());
-	}
-	if (pref.find("3") != pref.end()) {
-		retval += atoi(pref.find("3")->second.str());
-	}
-	if (pref.find("4") != pref.end()) {
-		retval += atoi(pref.find("4")->second.str());
-	}
-	if (pref.find("5") != pref.end()) {
-		retval += atoi(pref.find("5")->second.str());
+	for (Int i = 0; i < GXMiscPrefCache::KEY_COUNT; ++i) {
+		if (pref.has[i]) {
+			retval += pref.value[i];
+		}
 	}
 
 	return retval;	
@@ -217,30 +202,27 @@ void GetAdditionalDisconnectsFromUserFile(PSPlayerStats *stats)
 		return;
 	}
 
-	UserPreferences pref;
-	AsciiString userPrefFilename;
-	userPrefFilename.format("GeneralsOnline\\MiscPref%d.ini", stats->id);
-	DEBUG_LOG(("GetAdditionalDisconnectsFromUserFile - reading stats from file %s", userPrefFilename.str()));
-	pref.load(userPrefFilename);
+	// GeneralsX @performance Flux Build 24/11/2026 v1.4.5 lobby lag: cached per player, not read from storage every refresh (GXMiscPrefCache.h)
+	const GXMiscPrefCache::Values pref = GXMiscPrefCache::get(stats->id);
 
 	// if there is a file override, use that data instead.
-	if (pref.find("0") != pref.end()) {
-		stats->desyncs[2] += abs(atoi(pref.find("0")->second.str()));
+	if (pref.has[0]) {
+		stats->desyncs[2] += abs(pref.value[0]);
 	}
-	if (pref.find("1") != pref.end()) {
-		stats->desyncs[3] += abs(atoi(pref.find("1")->second.str()));
+	if (pref.has[1]) {
+		stats->desyncs[3] += abs(pref.value[1]);
 	}
-	if (pref.find("2") != pref.end()) {
-		stats->desyncs[4] += abs(atoi(pref.find("2")->second.str()));
+	if (pref.has[2]) {
+		stats->desyncs[4] += abs(pref.value[2]);
 	}
-	if (pref.find("3") != pref.end()) {
-		stats->discons[2] += abs(atoi(pref.find("3")->second.str()));
+	if (pref.has[3]) {
+		stats->discons[2] += abs(pref.value[3]);
 	}
-	if (pref.find("4") != pref.end()) {
-		stats->discons[3] += abs(atoi(pref.find("4")->second.str()));
+	if (pref.has[4]) {
+		stats->discons[3] += abs(pref.value[4]);
 	}
-	if (pref.find("5") != pref.end()) {
-		stats->discons[4] += abs(atoi(pref.find("5")->second.str()));
+	if (pref.has[5]) {
+		stats->discons[4] += abs(pref.value[5]);
 	}
 }
 

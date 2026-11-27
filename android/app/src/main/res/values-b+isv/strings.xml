@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Pokazati knopku Čat</string>
     <string name="setup_switch_show_chat_desc">Otvarja čat v igrě.</string>
     <string name="setup_fixed_buttons_show_note">Izključena knopka se v igrě ne pokazuje, od slědujučego starta igry. Kolo slěduje panel dotykovyh knopok.</string>
+    <string name="setup_switch_hud_always_show">Vsegda pokazyvati knopky</string>
+    <string name="setup_switch_hud_always_show_desc">Dotykove knopky ostajut na ekranu, takože s podključenoju myšju ili klaviaturoju. Bez togo se skryvajut po prvom kliknutju ili nažatju klaviše na toj myši ili klaviaturě.</string>
     <string name="content_maps_select">Izbrati</string>
     <string name="content_maps_select_hint">Savět: dolgo držite kartu, da izberete několiko.</string>
     <string name="content_maps_selected">Izbrano: %1$d</string>

@@ -1221,6 +1221,8 @@
     <string name="setup_switch_show_chat">Show Chat button</string>
     <string name="setup_switch_show_chat_desc">Opens the in-game chat.</string>
     <string name="setup_fixed_buttons_show_note">A button switched off is not shown in the game at all, from the next game start. The gear follows the touch-button panel.</string>
+    <string name="setup_switch_hud_always_show">Always show the buttons</string>
+    <string name="setup_switch_hud_always_show_desc">Keep the touch buttons on screen even with a mouse or keyboard connected. Without this, they step aside after the first click or key press from that mouse or keyboard.</string>
     <string name="content_maps_select">Select</string>
     <string name="content_maps_select_hint">Tip: long-press a map to select several.</string>
     <string name="content_maps_selected">%1$d selected</string>

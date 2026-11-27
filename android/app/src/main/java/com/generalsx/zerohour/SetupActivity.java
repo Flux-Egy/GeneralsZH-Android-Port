@@ -1168,6 +1168,13 @@ public class SetupActivity extends Activity {
             show.setOnCheckedChangeListener((button, checked) -> HudButtons.setEnabled(this, id, checked));
         }
         UiKit.caption(content, getString(R.string.setup_fixed_buttons_show_note));
+        // GeneralsX @bugfix Flux Build 24/11/2026 v1.4.5 Keep every on-screen button even with a mouse or keyboard
+        // connected (HudButtons.PREF_ALWAYS_SHOW; read by GeneralsZHActivity at each hardware-input refresh).
+        SwitchCompat alwaysShow = UiKit.switchRow(content, getString(R.string.setup_switch_hud_always_show),
+            getString(R.string.setup_switch_hud_always_show_desc));
+        alwaysShow.setChecked(HudButtons.alwaysShow(this));
+        alwaysShow.setOnCheckedChangeListener((button, checked) ->
+            HudButtons.prefs(this).edit().putBoolean(HudButtons.PREF_ALWAYS_SHOW, checked).apply());
         // GeneralsX @feature Flux Build 13/11/2026 v1.4.5 12194 The fixed buttons fade when idle (InGameHud): after
         // 4 s without a touch near them, down to the chosen opacity; any touch near them brings them back.
         final SharedPreferences hudPrefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);

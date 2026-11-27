@@ -54,4 +54,6 @@ void INI::parseParticleSystemDefinition( INI* ini )
 
 	// parse the ini definition
 	ini->initFromINI( sysTemplate, sysTemplate->getFieldParse() );
+	// GeneralsX @performance Flux Build 24/11/2026 v1.4.5 GO port of TheSuperHackers #3188 (volume particle depth)
+	sysTemplate->validate();
 }

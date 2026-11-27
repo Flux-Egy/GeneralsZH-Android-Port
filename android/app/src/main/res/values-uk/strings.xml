@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Показувати кнопку «Чат»</string>
     <string name="setup_switch_show_chat_desc">Відкриває чат у грі.</string>
     <string name="setup_fixed_buttons_show_note">Вимкнена кнопка зовсім не з\'являється у грі з наступного запуску. Шестерня слідує за панеллю сенсорних кнопок.</string>
+    <string name="setup_switch_hud_always_show">Завжди показувати кнопки</string>
+    <string name="setup_switch_hud_always_show_desc">Сенсорні кнопки залишаються на екрані, навіть якщо підключено мишу чи клавіатуру. Без цього вони ховаються після першого клацання або натискання клавіші на цій миші чи клавіатурі.</string>
     <string name="content_maps_select">Вибрати</string>
     <string name="content_maps_select_hint">Порада: утримуйте мапу, щоб вибрати кілька.</string>
     <string name="content_maps_selected">Вибрано: %1$d</string>

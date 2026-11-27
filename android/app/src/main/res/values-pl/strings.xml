@@ -1213,6 +1213,8 @@
     <string name="setup_switch_show_chat">Pokaż przycisk Czat</string>
     <string name="setup_switch_show_chat_desc">Otwiera czat w grze.</string>
     <string name="setup_fixed_buttons_show_note">Wyłączony przycisk w ogóle nie pojawia się w grze, od następnego uruchomienia. Zębatka podąża za panelem przycisków dotykowych.</string>
+    <string name="setup_switch_hud_always_show">Zawsze pokazuj przyciski</string>
+    <string name="setup_switch_hud_always_show_desc">Przyciski dotykowe zostają na ekranie nawet z podłączoną myszą lub klawiaturą. Bez tego chowają się po pierwszym kliknięciu lub naciśnięciu klawisza tej myszy lub klawiatury.</string>
     <string name="content_maps_select">Zaznacz</string>
     <string name="content_maps_select_hint">Wskazówka: przytrzymaj mapę, aby zaznaczyć kilka.</string>
     <string name="content_maps_selected">Zaznaczono: %1$d</string>
