@@ -1763,7 +1763,13 @@ void ControlBar::update()
 	// ignoreEnabled hit test: that one also finds disabled top-level windows, among them this
 	// description popup itself, so the popup was hit through, deleted, found missing, shown
 	// again -- the flickering title and, on disabled buttons, no description at all.
-	if (m_touchHoldActive && TheInGameUI && !TheInGameUI->areTooltipsDisabled() && TheWindowManager)
+	// GeneralsX @bugfix Flux Build 28/11/2026 Observer crash (tester crash.log: SIGSEGV in __strlen_chk from
+	// ControlBar::update, right after "[GX-ISSUE144] Tooltip show request"). Holding a finger on a player in the
+	// observer list made this block open the command-button description for that button -- but an observer
+	// player button's data is a Player*, not a CommandButton* (ControlBarObserver.cpp GadgetButtonSetData), and
+	// populateBuildTooltipLayout read its "name" through a Player. The observer bar has no command buttons, so
+	// the hold description stays off there.
+	if (m_touchHoldActive && !m_isObserverCommandBar && TheInGameUI && !TheInGameUI->areTooltipsDisabled() && TheWindowManager)
 	{
 		GameWindow *held = TheWindowManager->getWindowUnderCursor(m_touchHoldPoint.x, m_touchHoldPoint.y);
 		if (held != nullptr && !BitIsSet(held->winGetStyle(), GWS_PUSH_BUTTON))

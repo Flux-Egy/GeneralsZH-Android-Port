@@ -64,6 +64,7 @@
 #include "GameNetwork/GeneralsOnline/NGMP_interfaces.h"
 #include "GameNetwork/GeneralsOnline/NGMP_include.h"
 #include "GameNetwork/GeneralsOnline/OnlineServices_Init.h"
+#include "GXTrace.h" // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf DEBUG-UI/DEBUG-JOIN only with gx_trace.txt (each stderr line was a write to shared storage)
 
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
@@ -1540,7 +1541,7 @@ WindowMsgHandledType GameSpyPlayerInfoOverlayInput( GameWindow *window, Unsigned
 					// equivalent log in WOLLobbyMenuInput to determine whether the physical/gesture
 					// Back key on Android reaches this overlay's own KEY_ESC handler at all while
 					// it's open, or whether the underlying screen's handler fires instead/as well.
-					fprintf(stderr, "DEBUG-UI: GameSpyPlayerInfoOverlayInput KEY_ESC state=%d\n", (int)state);
+					GX_TRACE("DEBUG-UI: GameSpyPlayerInfoOverlayInput KEY_ESC state=%d\n", (int)state);
 					fflush(stderr);
 
 					//
@@ -1582,14 +1583,14 @@ WindowMsgHandledType GameSpyPlayerInfoOverlaySystem( GameWindow *window, Unsigne
 		
 		case GWM_CREATE:
 			{
-				fprintf(stderr, "DEBUG-UI: GameSpyPlayerInfoOverlaySystem GWM_CREATE\n");
+				GX_TRACE("DEBUG-UI: GameSpyPlayerInfoOverlaySystem GWM_CREATE\n");
 				fflush(stderr);
 				break;
 			}
 
 		case GWM_DESTROY:
 			{
-				fprintf(stderr, "DEBUG-UI: GameSpyPlayerInfoOverlaySystem GWM_DESTROY\n");
+				GX_TRACE("DEBUG-UI: GameSpyPlayerInfoOverlaySystem GWM_DESTROY\n");
 				fflush(stderr);
 				break;
 			}
@@ -1599,7 +1600,7 @@ WindowMsgHandledType GameSpyPlayerInfoOverlaySystem( GameWindow *window, Unsigne
 				// GeneralsX @bugfix Android port 11/07/2026 - Diagnostic logging: confirms whether
 				// this overlay is actually being asked for (and granted) input focus, which
 				// determines whether its own KEY_ESC handler or the underlying screen's fires.
-				fprintf(stderr, "DEBUG-UI: GameSpyPlayerInfoOverlaySystem GWM_INPUT_FOCUS mData1=%d\n", (int)mData1);
+				GX_TRACE("DEBUG-UI: GameSpyPlayerInfoOverlaySystem GWM_INPUT_FOCUS mData1=%d\n", (int)mData1);
 				fflush(stderr);
 
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
@@ -1612,7 +1613,7 @@ WindowMsgHandledType GameSpyPlayerInfoOverlaySystem( GameWindow *window, Unsigne
 			{
 				GameWindow *control = (GameWindow *)mData1;
 				Int controlID = control->winGetWindowId();
-				fprintf(stderr, "DEBUG-UI: GameSpyPlayerInfoOverlaySystem GBM_SELECTED control='%s'\n", KEYNAME((NameKeyType)controlID).str());
+				GX_TRACE("DEBUG-UI: GameSpyPlayerInfoOverlaySystem GBM_SELECTED control='%s'\n", KEYNAME((NameKeyType)controlID).str());
 				fflush(stderr);
 
 				if (controlID == buttonCloseID)

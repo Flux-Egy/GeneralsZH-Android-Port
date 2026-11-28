@@ -177,6 +177,15 @@
             android:theme="@style/Theme.GeneralsZHSettings"
             android:configChanges="orientation|screenSize|keyboardHidden" />
 
+        <!-- GeneralsX @feature Flux Build 28/11/2026 v1.4.5 12217 ONA controls editor from the launcher
+             ("Customize controls"): landscape and full screen like the game, so placements match. -->
+        <activity
+            android:name=".OnaEditorActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
         <!-- GeneralsX @feature Android port 23/09/2026 Replay check: pick a replay and
              run it through fast (or fast-forward to a frame) with a result summary. -->
         <!-- GeneralsX @feature Android port 18/10/2026 Mods screen, from realkot's GeneralsX fork. -->

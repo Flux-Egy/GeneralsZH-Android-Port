@@ -61,6 +61,8 @@ public:
 
 	time_t getTimeLastSent() const;
 	void setTimeLastSent(time_t timeLastSent);
+	time_t getTimeFirstSent() const { return m_timeFirstSent; }	// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only): round trips from the first send
+	Bool isRetried() const { return m_retried; }				///< sent more than once: its ack is ambiguous (Karn)
 
 protected:
 	NetCommandMsg *m_msg;
@@ -68,6 +70,8 @@ protected:
 	NetCommandRef *m_prev;
 	UnsignedByte m_relay; ///< Need this in the command reference since the relay value will be different depending on where this particular reference is being sent.
 	time_t m_timeLastSent;
+	time_t m_timeFirstSent;	// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only)
+	Bool m_retried;
 
 #ifdef DEBUG_NETCOMMANDREF
 	UnsignedInt m_id;
@@ -135,6 +139,11 @@ inline time_t NetCommandRef::getTimeLastSent() const
  */
 inline void NetCommandRef::setTimeLastSent(time_t timeLastSent)
 {
+	// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only): the first send keeps its time, any later one marks a retry.
+	if (m_timeFirstSent == -1)
+		m_timeFirstSent = timeLastSent;
+	else
+		m_retried = TRUE;
 	m_timeLastSent = timeLastSent;
 }
 

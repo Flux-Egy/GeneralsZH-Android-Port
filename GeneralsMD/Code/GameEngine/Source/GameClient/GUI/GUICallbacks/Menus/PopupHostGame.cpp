@@ -84,6 +84,7 @@
 #include "GameClient/MapUtil.h"
 #include "GameClient/GameWindow.h"
 #include "Common/QuotedPrintable.h"
+#include "GXTrace.h" // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf DEBUG-UI/DEBUG-JOIN only with gx_trace.txt (each stderr line was a write to shared storage)
 
 //-----------------------------------------------------------------------------
 // DEFINES ////////////////////////////////////////////////////////////////////
@@ -510,7 +511,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
 		// --------------------------------------------------------------------------------------------
 		case GWM_CREATE:
 		{
-			fprintf(stderr, "DEBUG-UI: PopupHostGameSystem GWM_CREATE\n");
+			GX_TRACE("DEBUG-UI: PopupHostGameSystem GWM_CREATE\n");
 			fflush(stderr);
 			break;
 
@@ -518,7 +519,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
     //---------------------------------------------------------------------------------------------
 		case GWM_DESTROY:
 		{
-			fprintf(stderr, "DEBUG-UI: PopupHostGameSystem GWM_DESTROY\n");
+			GX_TRACE("DEBUG-UI: PopupHostGameSystem GWM_DESTROY\n");
 			fflush(stderr);
 			parentPopup = nullptr;
 
@@ -597,7 +598,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
 		{
 			GameWindow *control = (GameWindow *)mData1;
 			Int controlID = control->winGetWindowId();
-			fprintf(stderr, "DEBUG-UI: PopupHostGameSystem GBM_SELECTED control='%s'\n", KEYNAME((NameKeyType)controlID).str());
+			GX_TRACE("DEBUG-UI: PopupHostGameSystem GBM_SELECTED control='%s'\n", KEYNAME((NameKeyType)controlID).str());
 			fflush(stderr);
 
       if( controlID == buttonCancelID )

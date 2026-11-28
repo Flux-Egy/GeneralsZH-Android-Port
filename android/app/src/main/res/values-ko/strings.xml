@@ -1245,7 +1245,8 @@
     <string name="ona_style_help">게임 안에 그려지는 Winlator 스타일 조작: 버튼, 숫자 줄, 방향 패드, 아날로그 스틱. 스틱과 방향 패드는 카메라를 움직입니다(화살표 키). 다른 앱이나 권한이 필요 없습니다. 다음 게임 시작부터 적용됩니다.</string>
     <string name="ona_profile_title">프로필</string>
     <string name="ona_opacity_label">불투명도: %1$d%%</string>
-    <string name="ona_edit_in_game_help">조작 요소를 옮기거나 크기를 바꾸거나 추가·변경하려면 게임을 시작하고 톱니바퀴를 누르세요. 드래그하면 옮겨지고, 두 손가락으로 크기를 바꿉니다.</string>
+    <string name="ona_edit_in_game_help">\'조작 사용자 지정\'을 눌러 여기서 조작 요소를 옮기거나 크기를 바꾸거나 추가·변경할 수 있습니다. 게임을 시작하고 톱니바퀴를 눌러 실제 화면 위에서 할 수도 있습니다. 드래그하면 옮겨지고, 두 손가락으로 크기를 바꿉니다.</string>
+    <string name="ona_customize">조작 사용자 지정</string>
     <string name="ona_import">ONA 프로필 가져오기(JSON)</string>
     <string name="ona_export">프로필 내보내기(JSON)</string>
     <string name="ona_reset_profile">프로필 초기화</string>

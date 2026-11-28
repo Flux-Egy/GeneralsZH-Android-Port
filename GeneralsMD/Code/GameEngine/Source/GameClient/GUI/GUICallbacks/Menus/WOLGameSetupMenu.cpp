@@ -92,6 +92,7 @@
 #include "GameNetwork/GeneralsOnline/NetworkMesh.h"
 #endif // GENERALS_ONLINE_ENABLE_P2P_TRANSPORT
 #include "GameLogic/GameLogic.h"
+#include "GXTrace.h" // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf DEBUG-UI/DEBUG-JOIN only with gx_trace.txt (each stderr line was a write to shared storage)
 NGMPGame* TheNGMPGame = NULL;
 
 void WOLDisplaySlotList( void );
@@ -279,7 +280,7 @@ WindowLayout *WOLMapSelectLayout = NULL;
 
 void PopBackToLobby()
 {
-	fprintf(stderr, "DEBUG-UI: PopBackToLobby() enter -- parentWOLGameSetup=%p TheNGMPGame=%p\n", (void*)parentWOLGameSetup, (void*)TheNGMPGame);
+	GX_TRACE("DEBUG-UI: PopBackToLobby() enter -- parentWOLGameSetup=%p TheNGMPGame=%p\n", (void*)parentWOLGameSetup, (void*)TheNGMPGame);
 	fflush(stderr);
 	// delete TheNAT, its no good for us anymore.
 	if (TheNAT != nullptr)
@@ -311,7 +312,7 @@ void PopBackToLobby()
 	if (parentWOLGameSetup)
 	{
 		nextScreen = "Menus/WOLCustomLobby.wnd";
-		fprintf(stderr, "DEBUG-UI: PopBackToLobby() popping shell to WOLCustomLobby.wnd\n");
+		GX_TRACE("DEBUG-UI: PopBackToLobby() popping shell to WOLCustomLobby.wnd\n");
 		fflush(stderr);
 		TheShell->pop();
 
@@ -323,7 +324,7 @@ void PopBackToLobby()
 		// that created it (matchmaking teardown, a connection reset, a full teardown). Back used
 		// to do nothing in that state. Leave the setup screen anyway and, if it was the only
 		// screen left, put the Main Menu underneath so the player always lands somewhere.
-		fprintf(stderr, "DEBUG-UI: PopBackToLobby() parentWOLGameSetup is null -- leaving setup screen\n");
+		GX_TRACE("DEBUG-UI: PopBackToLobby() parentWOLGameSetup is null -- leaving setup screen\n");
 		fflush(stderr);
 		if (TheShell != nullptr && TheShell->getScreenCount() > 0)
 		{
@@ -3917,7 +3918,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 		//-------------------------------------------------------------------------------------------------
 		case GWM_CREATE:
 			{
-				fprintf(stderr, "DEBUG-UI: WOLGameSetupMenuSystem GWM_CREATE\n");
+				GX_TRACE("DEBUG-UI: WOLGameSetupMenuSystem GWM_CREATE\n");
 				fflush(stderr);
 				buttonCommunicatorID = NAMEKEY("GameSpyGameOptionsMenu.wnd:ButtonCommunicator");
 				break;
@@ -3925,7 +3926,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 		//-------------------------------------------------------------------------------------------------
 		case GWM_DESTROY:
 			{
-				fprintf(stderr, "DEBUG-UI: WOLGameSetupMenuSystem GWM_DESTROY\n");
+				GX_TRACE("DEBUG-UI: WOLGameSetupMenuSystem GWM_DESTROY\n");
 				fflush(stderr);
 				if (windowMap)
 					windowMap->winSetUserData(NULL);
@@ -4058,7 +4059,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				{
 					GameWindow *controlForLog = (GameWindow *)mData1;
-					fprintf(stderr, "DEBUG-UI: WOLGameSetupMenuSystem GBM_SELECTED control='%s' buttonPushed=%d\n",
+					GX_TRACE("DEBUG-UI: WOLGameSetupMenuSystem GBM_SELECTED control='%s' buttonPushed=%d\n",
 						KEYNAME((NameKeyType)controlForLog->winGetWindowId()).str(), (int)buttonPushed);
 					fflush(stderr);
 				}

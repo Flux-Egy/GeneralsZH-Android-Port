@@ -70,6 +70,7 @@
 #include "GameNetwork/GameSpy/MainMenuUtils.h"
 #include "GameNetwork/WOLBrowser/WebBrowser.h"
 #include "GameNetwork/GeneralsOnline/NGMP_interfaces.h"
+#include "GXTrace.h" // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf DEBUG-UI/DEBUG-JOIN only with gx_trace.txt (each stderr line was a write to shared storage)
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 static Bool isShuttingDown = FALSE;
@@ -977,14 +978,14 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 
 		case GWM_CREATE:
 			{
-				fprintf(stderr, "DEBUG-UI: WOLWelcomeMenuSystem GWM_CREATE\n");
+				GX_TRACE("DEBUG-UI: WOLWelcomeMenuSystem GWM_CREATE\n");
 				fflush(stderr);
 				break;
 			}
 
 		case GWM_DESTROY:
 			{
-				fprintf(stderr, "DEBUG-UI: WOLWelcomeMenuSystem GWM_DESTROY\n");
+				GX_TRACE("DEBUG-UI: WOLWelcomeMenuSystem GWM_DESTROY\n");
 				fflush(stderr);
 				break;
 			}
@@ -1003,7 +1004,7 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 			// TODO_NGMP: Support exiting online again
 				{
 					GameWindow *controlForLog = (GameWindow *)mData1;
-					fprintf(stderr, "DEBUG-UI: WOLWelcomeMenuSystem GBM_SELECTED control='%s' buttonPushed=%d\n",
+					GX_TRACE("DEBUG-UI: WOLWelcomeMenuSystem GBM_SELECTED control='%s' buttonPushed=%d\n",
 						KEYNAME((NameKeyType)controlForLog->winGetWindowId()).str(), (int)buttonPushed);
 					fflush(stderr);
 				}

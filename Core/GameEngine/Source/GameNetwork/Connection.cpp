@@ -81,6 +81,8 @@ void Connection::init() {
 	m_frameGrouping = 1;
 	m_numRetries = 0;
 	m_retryMetricsTime = 0;
+	m_stats.reset(); // GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only)
+	m_statsLogTime = 0;
 
 	for (Int i = 0; i < CONNECTION_LATENCY_HISTORY_LENGTH; ++i) {
 		m_latencies[i] = 0;
@@ -251,6 +253,8 @@ void Connection::setQuitting()
 UnsignedInt Connection::doSend() {
 	Int numpackets = 0;
 	time_t curtime = timeGetTime();
+	m_stats.update(curtime); // GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only)
+	logStats(curtime);
 	Bool couldQueue = TRUE;
 
 	// Do this check first, since it's an important fail-safe
@@ -289,6 +293,7 @@ UnsignedInt Connection::doSend() {
 					if (CommandRequiresAck(msg->getCommand())) {
 						if (timeLastSent != -1) {
 							++m_numRetries;
+							m_stats.noteRetry(curtime); // GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only)
 						}
 						doRetryMetrics();
 						msg->setTimeLastSent(curtime);
@@ -366,6 +371,19 @@ NetCommandRef * Connection::processAck(UnsignedShort commandID, UnsignedByte ori
 	}
 #endif
 
+	// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only). A retried command's ack is ambiguous (Karn): no round trip
+	// sample from it. One faster than 0.9 x the lowest round trip seen answers the earlier send, so that retry was a
+	// late ack, not a loss (the rule GeneralsOnline's Connection uses).
+	{
+		const time_t now = timeGetTime();
+		if (temp->isRetried()) {
+			if (m_stats.getSampleCount() > 0 && (Real)(now - temp->getTimeLastSent()) < 0.9f * m_stats.getMinLatency())
+				m_stats.noteLateAck(now);
+		} else if (temp->getTimeFirstSent() != -1) {
+			m_stats.noteAcked((Real)(now - temp->getTimeFirstSent()), now);
+		}
+	}
+
 	Int index = temp->getCommand()->getID() % CONNECTION_LATENCY_HISTORY_LENGTH;
 	m_averageLatency -= ((Real)(m_latencies[index])) / CONNECTION_LATENCY_HISTORY_LENGTH;
 	Real lat = timeGetTime() - temp->getTimeLastSent();
@@ -379,6 +397,29 @@ NetCommandRef * Connection::processAck(UnsignedShort commandID, UnsignedByte ori
 #endif
 	m_netCommandList->removeMessage(temp);
 	return temp;
+}
+
+// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only)
+// One line per link every 5 s while it carries traffic: smoothed / lowest / 95th percentile round trip, jitter, and
+// the retry split (lost vs acked late). Names, not addresses, so a shared log does not hold anyone's IP.
+void Connection::logStats(time_t now) {
+	enum { LOG_INTERVAL_MS = 5000 };
+	if (m_statsLogTime == 0) {
+		m_statsLogTime = now;
+		return;
+	}
+	if ((now - m_statsLogTime) < LOG_INTERVAL_MS)
+		return;
+	m_statsLogTime = now;
+	if (m_stats.getSampleCount() == 0 || m_user == nullptr)
+		return;
+	AsciiString name;
+	name.translate(m_user->GetName());
+	fprintf(stderr, "[GX-NETSTATS] peer='%s' rtt=%.0f min=%.0f p95=%.0f jitter=%.0f loss=%.1f%% lateack=%.1f%% retry=%.1f%% late=%.1f%% samples=%d\n",
+		name.str(), m_stats.getLatency(), m_stats.getMinLatency(), m_stats.getLatencyPercentile(95), m_stats.getJitter(),
+		m_stats.getLossPercent(), m_stats.getLateAckPercent(), m_stats.getRetryPercent(), m_stats.getLatePercent(),
+		m_stats.getSampleCount());
+	fflush(stderr);
 }
 
 void Connection::setFrameGrouping(time_t frameGrouping) {

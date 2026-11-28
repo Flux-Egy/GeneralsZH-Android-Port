@@ -1245,7 +1245,8 @@
     <string name="ona_style_help">Steuerung im Winlator-Stil direkt im Spiel: Tasten, Zahlenreihen, ein D-Pad und ein Analogstick. Stick und D-Pad bewegen die Kamera (Pfeiltasten). Keine andere App und keine Berechtigung nötig. Ab dem nächsten Spielstart.</string>
     <string name="ona_profile_title">Profil</string>
     <string name="ona_opacity_label">Deckkraft: %1$d%%</string>
-    <string name="ona_edit_in_game_help">Zum Verschieben, Skalieren, Hinzufügen oder Ändern ein Spiel starten und auf das Zahnrad tippen. Ziehen verschiebt ein Element, zwei Finger ändern die Größe.</string>
+    <string name="ona_edit_in_game_help">Mit „Steuerung anpassen“ Elemente hier verschieben, skalieren, hinzufügen oder ändern, oder ein Spiel starten und auf das Zahnrad tippen, um es über dem echten Bild zu tun. Ziehen verschiebt ein Element, zwei Finger ändern die Größe.</string>
+    <string name="ona_customize">Steuerung anpassen</string>
     <string name="ona_import">ONA-Profil importieren (JSON)</string>
     <string name="ona_export">Profil exportieren (JSON)</string>
     <string name="ona_reset_profile">Profil zurücksetzen</string>

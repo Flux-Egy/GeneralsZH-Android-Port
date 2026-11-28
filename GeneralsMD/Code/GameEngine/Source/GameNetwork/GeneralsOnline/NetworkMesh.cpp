@@ -1,5 +1,6 @@
 #include "GameNetwork/GeneralsOnline/NetworkMesh.h"
 #include "GXTrace.h"
+#include "Common/GXNetV2.h" // GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul [GX-NETV2]
 #include "Common/GXRemoteConfig.h"
 #include "GameNetwork/GeneralsOnline/NGMP_include.h"
 #include "GameNetwork/GeneralsOnline/NGMP_interfaces.h"
@@ -609,6 +610,7 @@ public:
 
 NetworkMesh::NetworkMesh()
 {
+	GXNetV2::reportOnce(); // GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul: which transport this build would use
 	// GeneralsX @bugfix Android port 12/07/2026 - Diagnostic checkpoints for a
 	// real-device crash (fault_addr=0x80000000000009) that happens somewhere
 	// in this first-ever exercise of the P2P transport on Android, right

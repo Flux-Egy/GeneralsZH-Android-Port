@@ -1,0 +1,36 @@
+// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 1: ported unchanged from GeneralsOnline
+// (community-outpost/genonline-client, branch release/2026.11, commit befb25f5f), GPL-3.0-or-later like this project.
+// Flux changes, if any, are marked "Flux:".
+#include "GameNetwork/PeerTransport/PeerTransport.h"
+
+#include <atomic>
+#include <cstdarg>
+#include <cstdio>
+
+// The size of one line, the same as the Generals Online network log takes.
+static constexpr size_t k_maxLogLine = 8192;
+
+// Constant initialized, so a provider may set it from a static initializer of another file.
+static std::atomic<PeerTransportLogSink> s_logSink{ nullptr };
+
+void SetPeerTransportLogSink(PeerTransportLogSink sink)
+{
+	s_logSink.store(sink);
+}
+
+void PeerTransportLog(PeerLogLevel level, const char* fmt, ...)
+{
+	const PeerTransportLogSink sink = s_logSink.load();
+	if (sink == nullptr)
+	{
+		return;
+	}
+
+	static thread_local char szLine[k_maxLogLine];
+	va_list args;
+	va_start(args, fmt);
+	vsnprintf(szLine, sizeof(szLine), fmt, args);
+	va_end(args);
+	szLine[sizeof(szLine) - 1] = 0;
+	sink(level, szLine);
+}

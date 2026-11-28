@@ -59,6 +59,9 @@ struct TransportMessageHeader
 
 static constexpr const Int MAX_SLOTS = MAX_PLAYER+1;
 
+// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul: the sliding window of ConnectionStats (GeneralsOnline).
+static constexpr const Int NETWORK_STATS_WINDOW_MS = 10000;
+
 // TheSuperHackers @info As we are not detecting for network fragmentation and dynamically adjusting payload sizes, we set an 1100 bytes UDP payload as a safe upper limit for various networks
 // We chose 1100 bytes as when taking mobile networks into account, maximum transmission unit sizes can vary from 1340 - 1500 bytes
 // and when the packet headers for PPPOE, IPV6 and other virtual network encapsulation are considered, we need a lower safe UDP payload to prevent fragmentation.

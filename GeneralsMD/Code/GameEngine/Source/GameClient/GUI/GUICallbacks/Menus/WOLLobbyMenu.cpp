@@ -72,6 +72,7 @@
 #include "GameNetwork/GameSpy/LobbyUtils.h"
 #include "GameNetwork/RankPointValue.h"
 #include "GameNetwork/GeneralsOnline/NGMP_interfaces.h"
+#include "GXTrace.h" // GeneralsX @performance Flux Build 28/11/2026 v1.4.5-exp-perf DEBUG-UI/DEBUG-JOIN only with gx_trace.txt (each stderr line was a write to shared storage)
 
 void refreshGameList( Bool forceRefresh = FALSE );
 void refreshPlayerList( Bool forceRefresh = FALSE );
@@ -315,7 +316,7 @@ void SetLobbyAttemptHostJoin(Bool start)
 	// flag being stuck TRUE is what makes the Back button (ExitState()) go
 	// silently dead, and that's been hard to pin down from device logs
 	// without seeing every place this flag actually changes.
-	fprintf(stderr, "DEBUG-UI: SetLobbyAttemptHostJoin(%d) (was %d)\n", (int)start, (int)s_tryingToHostOrJoin);
+	GX_TRACE("DEBUG-UI: SetLobbyAttemptHostJoin(%d) (was %d)\n", (int)start, (int)s_tryingToHostOrJoin);
 	fflush(stderr);
 	s_tryingToHostOrJoin = start;
 }
@@ -1208,7 +1209,7 @@ void NGMP_WOLLobbyMenu_CreateLobbyCallback(bool bSuccess)
 	// nothing" behavior. Also handle the failure case properly instead of
 	// always navigating away as if it succeeded (the old // TODO_NGMP
 	// comment here).
-	fprintf(stderr, "DEBUG-UI: NGMP_WOLLobbyMenu_CreateLobbyCallback bSuccess=%d (clearing s_tryingToHostOrJoin)\n", (int)bSuccess);
+	GX_TRACE("DEBUG-UI: NGMP_WOLLobbyMenu_CreateLobbyCallback bSuccess=%d (clearing s_tryingToHostOrJoin)\n", (int)bSuccess);
 	fflush(stderr);
 	SetLobbyAttemptHostJoin(FALSE);
 
@@ -1483,31 +1484,31 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 // upon entry, retrieve room list
 
 	NGMP_OnlineServices_RoomsInterface* pRoomsInterfaceOuter = NGMP_OnlineServicesManager::GetInterface<NGMP_OnlineServices_RoomsInterface>();
-	fprintf(stderr, "DEBUG-JOIN: WOLLobbyMenuInit pRoomsInterfaceOuter=%p, calling GetRoomList\n", (void*)pRoomsInterfaceOuter);
+	GX_TRACE("DEBUG-JOIN: WOLLobbyMenuInit pRoomsInterfaceOuter=%p, calling GetRoomList\n", (void*)pRoomsInterfaceOuter);
 	fflush(stderr);
 	if (pRoomsInterfaceOuter != nullptr)
 	{
 		pRoomsInterfaceOuter->GetRoomList([=]()
 			{
-				fprintf(stderr, "DEBUG-JOIN: GetRoomList complete, calling JoinRoom(0)\n");
+				GX_TRACE("DEBUG-JOIN: GetRoomList complete, calling JoinRoom(0)\n");
 				fflush(stderr);
 				// attempt to join the first room
 				pRoomsInterfaceOuter->JoinRoom(0, []()
 					{
-						fprintf(stderr, "DEBUG-JOIN: JoinRoom onStart\n");
+						GX_TRACE("DEBUG-JOIN: JoinRoom onStart\n");
 						fflush(stderr);
 						//GadgetListBoxAddEntryText(listboxLobbyChat, UnicodeString(L"Attempting to join room"), GameMakeColor(255, 194, 15, 255), -1, -1);
 					},
 					[]()
 					{
-						fprintf(stderr, "DEBUG-JOIN: JoinRoom onComplete entry\n");
+						GX_TRACE("DEBUG-JOIN: JoinRoom onComplete entry\n");
 						fflush(stderr);
 						GadgetListBoxReset(listboxLobbyChat);
 
 						NGMP_OnlineServices_RoomsInterface* pRoomsInterface = NGMP_OnlineServicesManager::GetInterface<NGMP_OnlineServices_RoomsInterface>();
 						if (pRoomsInterface != nullptr)
 						{
-							fprintf(stderr, "DEBUG-JOIN: GetGroupRooms().size()=%zu\n", pRoomsInterface->GetGroupRooms().size());
+							GX_TRACE("DEBUG-JOIN: GetGroupRooms().size()=%zu\n", pRoomsInterface->GetGroupRooms().size());
 							fflush(stderr);
 							// TODO_NGMP: What can we do if empty? kick them out back to the front end?
 							if (!pRoomsInterface->GetGroupRooms().empty())
@@ -1530,22 +1531,22 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 							}
 						}
 
-						fprintf(stderr, "DEBUG-JOIN: calling refreshPlayerList(TRUE)\n");
+						GX_TRACE("DEBUG-JOIN: calling refreshPlayerList(TRUE)\n");
 						fflush(stderr);
 						// refresh on join
 						refreshPlayerList(TRUE);
-						fprintf(stderr, "DEBUG-JOIN: refreshPlayerList returned, calling refreshGameList(TRUE)\n");
+						GX_TRACE("DEBUG-JOIN: refreshPlayerList returned, calling refreshGameList(TRUE)\n");
 						fflush(stderr);
 
 						refreshGameList(TRUE);
-						fprintf(stderr, "DEBUG-JOIN: refreshGameList returned, calling RefreshGameListBoxes()\n");
+						GX_TRACE("DEBUG-JOIN: refreshGameList returned, calling RefreshGameListBoxes()\n");
 						fflush(stderr);
 						RefreshGameListBoxes();
-						fprintf(stderr, "DEBUG-JOIN: RefreshGameListBoxes returned, calling PopulateLobbyFilterComboBox\n");
+						GX_TRACE("DEBUG-JOIN: RefreshGameListBoxes returned, calling PopulateLobbyFilterComboBox\n");
 						fflush(stderr);
 
 						PopulateLobbyFilterComboBox(comboLobbyGroupRooms);
-						fprintf(stderr, "DEBUG-JOIN: JoinRoom onComplete exit\n");
+						GX_TRACE("DEBUG-JOIN: JoinRoom onComplete exit\n");
 						fflush(stderr);
 					});
 			});
@@ -1791,11 +1792,11 @@ void refreshPlayerList( Bool forceRefresh )
 
 void ExitState()
 {
-	fprintf(stderr, "DEBUG-UI: ExitState() enter -- s_tryingToHostOrJoin=%d buttonPushed=%d\n", (int)s_tryingToHostOrJoin, (int)buttonPushed);
+	GX_TRACE("DEBUG-UI: ExitState() enter -- s_tryingToHostOrJoin=%d buttonPushed=%d\n", (int)s_tryingToHostOrJoin, (int)buttonPushed);
 	fflush(stderr);
 	if (s_tryingToHostOrJoin)
 	{
-		fprintf(stderr, "DEBUG-UI: ExitState() bail -- s_tryingToHostOrJoin is TRUE, Back does nothing this press\n");
+		GX_TRACE("DEBUG-UI: ExitState() bail -- s_tryingToHostOrJoin is TRUE, Back does nothing this press\n");
 		fflush(stderr);
 		return;
 	}
@@ -1823,7 +1824,7 @@ void ExitState()
 		nextScreen = "Menus/WOLWelcomeMenu.wnd";
 	}
 
-	fprintf(stderr, "DEBUG-UI: ExitState() popping shell, nextScreen=%s\n", nextScreen ? nextScreen : "(null)");
+	GX_TRACE("DEBUG-UI: ExitState() popping shell, nextScreen=%s\n", nextScreen ? nextScreen : "(null)");
 	fflush(stderr);
 	TheShell->pop();
 }
@@ -2338,7 +2339,7 @@ WindowMsgHandledType WOLLobbyMenuInput( GameWindow *window, UnsignedInt msg,
 						}
 					}
 
-					fprintf(stderr, "DEBUG-UI: WOLLobbyMenuInput KEY_ESC state=%d anyOverlayOpen=%d\n",
+					GX_TRACE("DEBUG-UI: WOLLobbyMenuInput KEY_ESC state=%d anyOverlayOpen=%d\n",
 						(int)state, (int)anyOverlayOpen);
 					fflush(stderr);
 
@@ -2438,7 +2439,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 		//---------------------------------------------------------------------------------------------
 		case GWM_CREATE:
 			{
-				fprintf(stderr, "DEBUG-UI: WOLLobbyMenuSystem GWM_CREATE\n");
+				GX_TRACE("DEBUG-UI: WOLLobbyMenuSystem GWM_CREATE\n");
 				fflush(stderr);
 				buttonGameListTypeToggleID = NAMEKEY("WOLCustomLobby.wnd:ButtonGameListToggle");
 //				sliderChatAdjustID = NAMEKEY("WOLCustomLobby.wnd:SliderChatAdjust");
@@ -2449,7 +2450,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 		//---------------------------------------------------------------------------------------------
 		case GWM_DESTROY:
 			{
-				fprintf(stderr, "DEBUG-UI: WOLLobbyMenuSystem GWM_DESTROY\n");
+				GX_TRACE("DEBUG-UI: WOLLobbyMenuSystem GWM_DESTROY\n");
 				fflush(stderr);
 				break;
 			}
@@ -2469,7 +2470,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				GameWindow *control = (GameWindow *)mData1;
 				Int controlID = control->winGetWindowId();
-				fprintf(stderr, "DEBUG-UI: WOLLobbyMenuSystem GLM_SELECTED control='%s'\n", KEYNAME((NameKeyType)controlID).str());
+				GX_TRACE("DEBUG-UI: WOLLobbyMenuSystem GLM_SELECTED control='%s'\n", KEYNAME((NameKeyType)controlID).str());
 				fflush(stderr);
 				if ( controlID == GetGameListBoxID() )
 				{
@@ -2522,7 +2523,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 				// at all.
 				{
 					GameWindow *controlForLog = (GameWindow *)mData1;
-					fprintf(stderr, "DEBUG-UI: WOLLobbyMenuSystem GBM_SELECTED control='%s' buttonPushed=%d\n",
+					GX_TRACE("DEBUG-UI: WOLLobbyMenuSystem GBM_SELECTED control='%s' buttonPushed=%d\n",
 						KEYNAME((NameKeyType)controlForLog->winGetWindowId()).str(), (int)buttonPushed);
 					fflush(stderr);
 				}
@@ -2586,7 +2587,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 							// GeneralsX @bugfix Android port 13/07/2026 - Log this synchronously, before
 							// any network round-trip, so the comparison is captured even if the user
 							// backs out or the app closes before an async JoinLobby response would land.
-							fprintf(stderr, "DEBUG-JOIN: CRC check for lobby %lld '%s': host exe_crc=%u ini_crc=%u, local exe_crc=%u ini_crc=%u (VANILLA_INI_CRC=%u)\n",
+							GX_TRACE("DEBUG-JOIN: CRC check for lobby %lld '%s': host exe_crc=%u ini_crc=%u, local exe_crc=%u ini_crc=%u (VANILLA_INI_CRC=%u)\n",
 								(long long)Lobby.lobbyID, Lobby.name.c_str(), Lobby.exe_crc, Lobby.ini_crc, TheGlobalData->m_exeCRC, TheGlobalData->m_iniCRC, (unsigned)VANILLA_INI_CRC);
 							fflush(stderr);
 
@@ -2669,7 +2670,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 						// GeneralsX @bugfix Android port 13/07/2026 - Distinguish "tapped Join with
 						// no row selected" from a real CRC/network rejection in the log, since on
 						// touch the listbox selection may not register the same way it does on PC.
-						fprintf(stderr, "DEBUG-JOIN: ButtonJoin pressed but no row selected (GadgetListBoxGetSelected returned <0)\n");
+						GX_TRACE("DEBUG-JOIN: ButtonJoin pressed but no row selected (GadgetListBoxGetSelected returned <0)\n");
 						fflush(stderr);
 						GSMessageBoxOk(TheGameText->fetch("GUI:Error"), TheGameText->fetch("GUI:NoGameSelected"), NULL);
 					}

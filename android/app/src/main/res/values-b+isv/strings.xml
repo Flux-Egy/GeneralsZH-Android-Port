@@ -1245,7 +1245,8 @@
     <string name="ona_style_help">Upravjanje v stilu Winlator, narisovano v igrě: knopky, rędy cifr, križak i analogovy stik. Stik i križak dvigajut kameru (strělky). Ne trěba drugu aplikaciju ni dozvolu. Od slědnego zapuska igry.</string>
     <string name="ona_profile_title">Profil</string>
     <string name="ona_opacity_label">Neprozračnost: %1$d%%</string>
-    <string name="ona_edit_in_game_help">Da byste premeščali, menjali veličinu, dodavali ili menjali elementy, začnite igru i tapnite kolo. Potegnite element, da ga premestite, ščipnite, da změnite veličinu.</string>
+    <string name="ona_edit_in_game_help">Tapnite Prilagoditi upravjanje, da byste tu premeščali, menjali veličinu, dodavali ili menjali elementy, ili začnite igru i tapnite kolo, da to sdelate nad pravym obrazom. Potegnite element, da ga premestite, ščipnite, da změnite veličinu.</string>
+    <string name="ona_customize">Prilagoditi upravjanje</string>
     <string name="ona_import">Importovati profil ONA (JSON)</string>
     <string name="ona_export">Eksportovati profil (JSON)</string>
     <string name="ona_reset_profile">Vrnuti profil</string>

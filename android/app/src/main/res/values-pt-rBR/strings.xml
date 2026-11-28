@@ -1245,7 +1245,8 @@
     <string name="ona_style_help">Controles no estilo Winlator desenhados dentro do jogo: botões, fileiras de números, um direcional e um analógico. O analógico e o direcional movem a câmera (setas). Não precisa de outro app nem de permissão. A partir do próximo início do jogo.</string>
     <string name="ona_profile_title">Perfil</string>
     <string name="ona_opacity_label">Opacidade: %1$d%%</string>
-    <string name="ona_edit_in_game_help">Para mover, redimensionar, adicionar ou alterar controles, inicie uma partida e toque na engrenagem. Arraste um controle para movê-lo e use a pinça para redimensioná-lo.</string>
+    <string name="ona_edit_in_game_help">Toque em Personalizar controles para mover, redimensionar, adicionar ou alterar controles aqui, ou inicie uma partida e toque na engrenagem para fazer isso sobre a imagem real. Arraste um controle para movê-lo e use a pinça para redimensioná-lo.</string>
+    <string name="ona_customize">Personalizar controles</string>
     <string name="ona_import">Importar perfil ONA (JSON)</string>
     <string name="ona_export">Exportar perfil (JSON)</string>
     <string name="ona_reset_profile">Restaurar perfil</string>

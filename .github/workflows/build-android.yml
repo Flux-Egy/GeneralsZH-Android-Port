@@ -11,7 +11,7 @@ name: Build Android
 # Patches/dxvk-*.patch at configure time and fails the build if one does not apply.
 
 permissions:
-  contents: read
+  contents: write  # GeneralsX 28/11/2026: the APK goes to a GitHub Release (see "Publish APK to a release")
 
 on:
   push:
@@ -172,6 +172,7 @@ jobs:
           case "${PKG}" in
             com.generalsx.flux.community) VARIANT=Community ;;
             com.generalsx.flux.personal)  VARIANT=Personal ;;
+            com.generalsx.flux.netv2)     VARIANT=NetV2 ;;  # GeneralsX 28/11/2026 v2-network-overhaul, installed beside the others
             *) echo "::error::unexpected applicationId ${PKG}"; exit 1 ;;
           esac
           NAME="GeneralsXZH-android-v${VNAME%%-*}-${CODE}-${VARIANT}.apk"
@@ -182,7 +183,30 @@ jobs:
           echo "### ${NAME}" >> "$GITHUB_STEP_SUMMARY"
           echo "\`$(cut -c1-64 "out/${NAME}.sha256")\` (${PKG}, versionCode ${CODE}, engine build ${GX_ENGINE_BUILD})" >> "$GITHUB_STEP_SUMMARY"
 
+      # GeneralsX @build Flux Build 28/11/2026 The account's artifact storage (500 MB) filled up twice and a finished
+      # build lost its APK. The APK and the symbol tables now go to a GitHub Release, which the artifact quota does not
+      # count: one prerelease per branch and versionCode, tag ci-<branch>-<versionCode>, assets replaced on a re-run.
+      # The artifact uploads stay for convenience but can no longer fail the build.
+      - name: Publish APK to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK_NAME: ${{ steps.apk.outputs.name }}
+        run: |
+          set -euo pipefail
+          TAG="ci-${GITHUB_REF_NAME}-$(sed -E 's/.*-([0-9]+)-[A-Za-z0-9]+\.apk$/\1/' <<< "${APK_NAME}")"
+          if ! gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release create "${TAG}" --target "${GITHUB_SHA}" --prerelease \
+              --title "${APK_NAME%.apk}" --notes "CI build of ${GITHUB_REF_NAME} at ${GITHUB_SHA} (run ${GITHUB_RUN_ID})."
+          fi
+          gh release upload "${TAG}" "out/${APK_NAME}" "out/${APK_NAME}.sha256" --clobber
+          if [ -d build/symbols ] && [ -n "$(ls -A build/symbols)" ]; then
+            (cd build && zip -qr "../out/symbols-${TAG}.zip" symbols)
+            gh release upload "${TAG}" "out/symbols-${TAG}.zip" --clobber
+          fi
+          echo "Release: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload APK
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.apk.outputs.name }}
@@ -192,6 +216,7 @@ jobs:
 
       - name: Upload symbol tables
         if: success()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: symbols-${{ github.ref_name }}-${{ github.run_number }}
@@ -212,6 +237,7 @@ jobs:
 
       - name: Upload logs
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: build-logs-${{ github.ref_name }}-${{ github.run_number }}

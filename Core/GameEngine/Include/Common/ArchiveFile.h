@@ -68,5 +68,6 @@ protected:
 	const ArchivedFileInfo *		getArchivedFileInfo(const AsciiString& filename) const;	///< return the ArchivedFileInfo from the directory tree.
 
 	File *m_file; ///< file pointer to the archive file on disk.  Kept open so we don't have to continuously open and close the file all the time.
+	FileInfo m_fileInfo; ///< file info of the archive file on disk. // GeneralsX @performance Flux Build 28/11/2026 GO port of TheSuperHackers #3415
 	DetailedArchivedDirectoryInfo m_rootDirectory;
 };

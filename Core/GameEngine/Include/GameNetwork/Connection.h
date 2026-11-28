@@ -39,6 +39,7 @@
 #include "GameNetwork/User.h"
 #include "GameNetwork/Transport.h"
 #include "GameNetwork/NetPacket.h"
+#include "GameNetwork/ConnectionStats.h" // GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only)
 
 #define CONNECTION_LATENCY_HISTORY_LENGTH 200
 
@@ -98,4 +99,10 @@ protected:
 	time_t m_lastTimeSent;				///< The time of the last packet send.
 	Int m_numRetries;							///< The number of retries for the last second.
 	time_t m_retryMetricsTime;		///< The start time of the current retry metrics thing.
+
+	// GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 2 (measurement only): GeneralsOnline's per-link statistics, fed from the sends and acks below;
+	// logged as [GX-NETSTATS] every 5 s. Nothing reads them to decide anything yet.
+	ConnectionStats m_stats;
+	time_t m_statsLogTime;
+	void logStats(time_t now);
 };

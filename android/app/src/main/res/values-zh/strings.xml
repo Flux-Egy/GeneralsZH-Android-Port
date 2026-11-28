@@ -1245,7 +1245,8 @@
     <string name="ona_style_help">在游戏内绘制的 Winlator 风格操控：按钮、数字行、方向键和模拟摇杆。摇杆和方向键移动镜头（方向键）。不需要其他应用或权限。下次启动游戏时生效。</string>
     <string name="ona_profile_title">配置</string>
     <string name="ona_opacity_label">不透明度：%1$d%%</string>
-    <string name="ona_edit_in_game_help">要移动、缩放、添加或修改控件，请开始游戏并点击齿轮。拖动控件可移动，双指捏合可缩放。</string>
+    <string name="ona_edit_in_game_help">点击“自定义控件”即可在这里移动、缩放、添加或修改控件；也可以开始游戏后点击齿轮，在实际画面上修改。拖动控件可移动，双指捏合可缩放。</string>
+    <string name="ona_customize">自定义控件</string>
     <string name="ona_import">导入 ONA 配置（JSON）</string>
     <string name="ona_export">导出配置（JSON）</string>
     <string name="ona_reset_profile">重置配置</string>

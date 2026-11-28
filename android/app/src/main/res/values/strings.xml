@@ -1253,7 +1253,8 @@
     <string name="ona_style_help">Winlator-style controls drawn inside the game: buttons, number rows, a D-pad and an analog stick. The stick and the D-pad move the camera (arrow keys). No other app and no permission needed. From the next game start.</string>
     <string name="ona_profile_title">Profile</string>
     <string name="ona_opacity_label">Opacity: %1$d%%</string>
-    <string name="ona_edit_in_game_help">To move, resize, add or change controls, start a game and tap the gear. Drag a control to move it, pinch to resize it.</string>
+    <string name="ona_edit_in_game_help">Tap Customize controls to move, resize, add or change controls here, or start a game and tap the gear to do it over the real picture. Drag a control to move it, pinch to resize it.</string>
+    <string name="ona_customize">Customize controls</string>
     <string name="ona_import">Import ONA profile (JSON)</string>
     <string name="ona_export">Export profile (JSON)</string>
     <string name="ona_reset_profile">Reset profile</string>

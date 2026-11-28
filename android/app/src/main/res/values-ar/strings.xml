@@ -1256,7 +1256,8 @@
     <string name="ona_style_help">تحكم على طريقة Winlator جوه اللعبة نفسها: زراير، صف أرقام، D-pad وعصا تحكم (stick). الـ stick والـ D-pad بيحرّكوا الكاميرا (الأسهم). مش محتاج أي تطبيق تاني ولا أي صلاحية. من أول لعبة جاية.</string>
     <string name="ona_profile_title">البروفايل</string>
     <string name="ona_opacity_label">الشفافية: %1$d%%</string>
-    <string name="ona_edit_in_game_help">عشان تحرّك أو تكبّر أو تضيف أو تغيّر الزراير، ابدأ لعبة ودوس على الترس. اسحب الزرار عشان تحرّكه، وقرّب أو بعّد بصباعين عشان تغيّر حجمه.</string>
+    <string name="ona_edit_in_game_help">دوس على تخصيص الكنترولز عشان تحرّك أو تكبّر أو تضيف أو تغيّر الزراير من هنا، أو ابدأ لعبة ودوس على الترس عشان تعدّلها فوق صورة اللعبة. اسحب الزرار عشان تحرّكه، وقرّب أو بعّد صباعينك عشان تغيّر حجمه.</string>
+    <string name="ona_customize">تخصيص الكنترولز</string>
     <string name="ona_import">استيراد بروفايل ONA (JSON)</string>
     <string name="ona_export">تصدير البروفايل (JSON)</string>
     <string name="ona_reset_profile">رجّع البروفايل للأصل</string>

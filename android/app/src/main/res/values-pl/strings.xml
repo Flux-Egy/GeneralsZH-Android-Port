@@ -1245,7 +1245,8 @@
     <string name="ona_style_help">Sterowanie w stylu Winlatora rysowane w grze: przyciski, rzędy cyfr, krzyżak i gałka analogowa. Gałka i krzyżak przesuwają kamerę (strzałki). Nie potrzeba innej aplikacji ani uprawnień. Od następnego uruchomienia gry.</string>
     <string name="ona_profile_title">Profil</string>
     <string name="ona_opacity_label">Krycie: %1$d%%</string>
-    <string name="ona_edit_in_game_help">Aby przesuwać, zmieniać rozmiar, dodawać lub zmieniać elementy, uruchom grę i dotknij zębatki. Przeciągnij element, aby go przesunąć, uszczypnij, aby zmienić rozmiar.</string>
+    <string name="ona_edit_in_game_help">Dotknij Dostosuj sterowanie, aby przesuwać, zmieniać rozmiar, dodawać lub zmieniać elementy tutaj, albo uruchom grę i dotknij zębatki, aby zrobić to na prawdziwym obrazie. Przeciągnij element, aby go przesunąć, uszczypnij, aby zmienić rozmiar.</string>
+    <string name="ona_customize">Dostosuj sterowanie</string>
     <string name="ona_import">Importuj profil ONA (JSON)</string>
     <string name="ona_export">Eksportuj profil (JSON)</string>
     <string name="ona_reset_profile">Przywróć profil</string>

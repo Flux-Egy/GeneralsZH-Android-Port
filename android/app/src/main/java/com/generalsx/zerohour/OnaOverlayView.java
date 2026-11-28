@@ -54,7 +54,10 @@ final class OnaOverlayView extends View {
 
     private static OnaOverlayView sAttached;
 
-    private final GeneralsZHActivity activity;
+    // GeneralsX @feature Flux Build 28/11/2026 v1.4.5 12217 the launcher's "Customize controls" opens this view in
+    // OnaEditorActivity too (standalone: no game, no SDL), so the owner is any Activity.
+    private final android.app.Activity activity;
+    private final boolean standalone;
     private final float density;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private OnaProfile profile;
@@ -126,9 +129,10 @@ final class OnaOverlayView extends View {
     private final RectF tmp = new RectF();
     private final RectF bounds = new RectF();
 
-    private OnaOverlayView(GeneralsZHActivity activity, OnaProfile profile) {
+    private OnaOverlayView(android.app.Activity activity, OnaProfile profile, boolean standalone) {
         super(activity);
         this.activity = activity;
+        this.standalone = standalone;
         this.density = activity.getResources().getDisplayMetrics().density;
         setProfile(profile);
         stroke.setStyle(Paint.Style.STROKE);
@@ -161,7 +165,7 @@ final class OnaOverlayView extends View {
     // =============================================================== attach / lifecycle (GeneralsZHActivity)
 
     static void attach(GeneralsZHActivity activity) {
-        OnaOverlayView view = new OnaOverlayView(activity, OnaProfile.active(activity));
+        OnaOverlayView view = new OnaOverlayView(activity, OnaProfile.active(activity), false);
         activity.addContentView(view, new ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         view.bringToFront();
@@ -179,6 +183,14 @@ final class OnaOverlayView extends View {
         v.releaseEverything();
         v.handler.removeCallbacksAndMessages(null);
         sAttached = null;
+    }
+
+    /** GeneralsX @feature Flux Build 28/11/2026 v1.4.5 12217 The launcher's controls editor (OnaEditorActivity): the
+     * active profile over the editor's own background, opened straight in edit mode. Save or Cancel closes it. */
+    static View createEditor(android.app.Activity owner) {
+        final OnaOverlayView view = new OnaOverlayView(owner, OnaProfile.active(owner), true);
+        view.post(view::enterEdit);
+        return view;
     }
 
     static boolean isActive() {
@@ -268,7 +280,7 @@ final class OnaOverlayView extends View {
     private void keyDown(int code) {
         if (code == 0) return;
         int n = keyDownCount.get(code, 0);
-        if (n == 0) SDLActivity.onNativeKeyDown(code);
+        if (n == 0 && !standalone) SDLActivity.onNativeKeyDown(code);
         keyDownCount.put(code, n + 1);
     }
 
@@ -278,7 +290,7 @@ final class OnaOverlayView extends View {
         if (n <= 0) return;
         if (n == 1) {
             keyDownCount.delete(code);
-            SDLActivity.onNativeKeyUp(code);
+            if (!standalone) SDLActivity.onNativeKeyUp(code);
         } else {
             keyDownCount.put(code, n - 1);
         }
@@ -311,7 +323,7 @@ final class OnaOverlayView extends View {
     /** Lets go of every key and pointer (toggles included). */
     private void releaseEverything() {
         for (State s : states) releaseState(s);
-        for (int i = 0; i < keyDownCount.size(); i++) SDLActivity.onNativeKeyUp(keyDownCount.keyAt(i));
+        if (!standalone) for (int i = 0; i < keyDownCount.size(); i++) SDLActivity.onNativeKeyUp(keyDownCount.keyAt(i));
         keyDownCount.clear();
         owned.clear();
         cancelForwarded();
@@ -320,6 +332,10 @@ final class OnaOverlayView extends View {
 
     /** Ends every finger handed to SDL as CANCELED (no click), on its own device, where it last was. */
     private void cancelForwarded() {
+        if (standalone) {
+            forwarded.clear();
+            return;
+        }
         for (int i = 0; i < forwarded.size(); i++) {
             float[] f = forwarded.valueAt(i);
             SDLActivity.onNativeTouch((int) f[0], forwarded.keyAt(i), MotionEvent.ACTION_CANCEL, f[1], f[2], 0f);
@@ -825,6 +841,7 @@ final class OnaOverlayView extends View {
         dragging = -1;
         invalidate();
         InGameHud.refreshGear();
+        if (standalone) activity.finish();
     }
 
     private void saveEdit() {
@@ -839,6 +856,7 @@ final class OnaOverlayView extends View {
             android.widget.Toast.LENGTH_SHORT).show();
         invalidate();
         InGameHud.refreshGear();
+        if (standalone) activity.finish();
     }
 
     private void layoutBar() {

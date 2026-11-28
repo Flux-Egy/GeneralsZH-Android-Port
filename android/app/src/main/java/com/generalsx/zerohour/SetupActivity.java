@@ -1055,6 +1055,10 @@ public class SetupActivity extends Activity {
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         UiKit.helpText(box, getString(R.string.ona_edit_in_game_help));
+        // GeneralsX @feature Flux Build 28/11/2026 v1.4.5 12217 "Customize controls" (owner): the in-game editor
+        // (OnaOverlayView), opened from here without starting a game.
+        UiKit.button(box, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_sliders, getString(R.string.ona_customize),
+            () -> startActivity(new Intent(this, OnaEditorActivity.class)));
         UiKit.button(box, UiKit.BTN_TONAL, R.drawable.ic_gzh_download, getString(R.string.ona_import), () -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);

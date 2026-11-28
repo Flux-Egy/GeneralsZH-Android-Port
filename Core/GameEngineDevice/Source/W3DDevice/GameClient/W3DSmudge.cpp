@@ -387,6 +387,18 @@ void W3DSmudgeManager::render(RenderInfoClass &rinfo)
 	if (!testHardwareSupport())
 		return;
 
+	// GeneralsX @performance Flux Build 28/11/2026 GO port of TheSuperHackers #3140: no back-buffer copy when there is
+	// nothing to draw -- no smudge set, or only the global set and it is empty. Flux keeps the sets in a DLListClass
+	// (Head / Succ) where upstream has a deque.
+	{
+		SmudgeSet *first = m_usedSmudgeSetList.Head();
+		if (first == nullptr || (first->Succ() == nullptr && first->getUsedSmudgeCount() == 0))
+		{
+			m_smudgeCountLastFrame = 0;
+			return;
+		}
+	}
+
 	SurfaceClass *backBuffer = DX8Wrapper::_Get_DX8_Back_Buffer();
 
 	if (!backBuffer)

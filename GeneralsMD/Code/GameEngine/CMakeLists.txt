@@ -1211,6 +1211,16 @@ if(GENERALS_ONLINE_ENABLE_P2P_TRANSPORT)
         Source/GameNetwork/GeneralsOnline/NetworkMesh.cpp
         Source/GameNetwork/GeneralsOnline/NextGenTransport.cpp
     )
+    # GeneralsX @feature Flux Build 28/11/2026 v2-network-overhaul phase 1: GeneralsOnline's GNS peer transport
+    # (Core/GameEngine/*/GameNetwork/PeerTransport, GPL-3.0-or-later). It includes <steam/...>, so it builds only
+    # here, where GameNetworkingSockets is linked -- never in Core's list, which every target compiles.
+    list(APPEND GAMEENGINE_SRC
+        ${CMAKE_SOURCE_DIR}/Core/GameEngine/Source/GameNetwork/PeerTransport/GnsPeerNetwork.cpp
+        ${CMAKE_SOURCE_DIR}/Core/GameEngine/Source/GameNetwork/PeerTransport/GnsPeerTransport.cpp
+        ${CMAKE_SOURCE_DIR}/Core/GameEngine/Source/GameNetwork/PeerTransport/PeerRouteLabel.cpp
+        ${CMAKE_SOURCE_DIR}/Core/GameEngine/Source/GameNetwork/PeerTransport/PeerSignalChannel.cpp
+        ${CMAKE_SOURCE_DIR}/Core/GameEngine/Source/GameNetwork/PeerTransport/PeerTransportLog.cpp
+    )
 endif()
 
 if(RTS_GAMEMEMORY_ENABLE)
